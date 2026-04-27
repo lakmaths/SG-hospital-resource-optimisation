@@ -2,7 +2,7 @@
 
 > **Linear Programming & Integer Programming using Python (PuLP)**
 >
-> *Lakshmi C · lakrohid@gmail.com*
+> *Lakshmi C *
 
 ---
 
