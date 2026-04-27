@@ -1,0 +1,7 @@
+time_block,min_nurses_required,covered_by_morning,covered_by_afterno,covered_by_night_(,covered_by_long_da
+07:00-11:00,12,1,0,0,1
+11:00-15:00,10,1,0,0,1
+15:00-19:00,11,0,1,0,1
+19:00-23:00,9,0,1,0,1
+23:00-03:00,6,0,0,1,0
+03:00-07:00,5,0,0,1,0

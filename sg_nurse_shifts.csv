@@ -1,0 +1,5 @@
+shift_type,hourly_pay_sgd,shift_hours,daily_cost_per_nurse_sgd
+Morning (07:00-15:00),28,8,224
+Afternoon (15:00-23:00),28,8,224
+Night (23:00-07:00),35,8,280
+Long Day (07:00-19:00),30,12,360

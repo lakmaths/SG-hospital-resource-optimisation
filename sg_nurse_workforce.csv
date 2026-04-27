@@ -1,0 +1,201 @@
+nurse_id,grade,department,years_experience,monthly_salary_sgd,shift_preference,part_time,overtime_hours_mo
+RN0001,Senior Staff Nurse,ICU,10.5,3968,Afternoon (15:00-23:00),False,3
+RN0002,Staff Nurse,ICU,4.3,3059,Night (23:00-07:00),False,2
+RN0003,Staff Nurse,ED,4.6,3505,Long Day (07:00-19:00),False,15
+RN0004,Staff Nurse,Oncology,1.6,3492,Afternoon (15:00-23:00),False,9
+RN0005,Nurse Clinician,ICU,10.7,5352,Morning (07:00-15:00),True,1
+RN0006,Senior Staff Nurse,General Ward,3.7,3995,Afternoon (15:00-23:00),True,1
+RN0007,Staff Nurse,Paediatric,0.8,3488,Afternoon (15:00-23:00),False,8
+RN0008,Staff Nurse,Oncology,1.9,3114,Morning (07:00-15:00),False,16
+RN0009,Advanced Practice Nurse,General Ward,7.8,7360,Morning (07:00-15:00),True,3
+RN0010,Staff Nurse,Oncology,3.4,3108,Morning (07:00-15:00),False,11
+RN0011,Staff Nurse,Paediatric,1.5,3229,Long Day (07:00-19:00),False,5
+RN0012,Senior Staff Nurse,Paediatric,3.7,4225,Afternoon (15:00-23:00),True,16
+RN0013,Senior Staff Nurse,Surgical,9.2,4220,Night (23:00-07:00),False,0
+RN0014,Senior Staff Nurse,Surgical,7.6,4140,Long Day (07:00-19:00),False,10
+RN0015,Staff Nurse,Ortho,2.4,3353,Morning (07:00-15:00),False,18
+RN0016,Staff Nurse,Oncology,0.5,3039,Night (23:00-07:00),False,10
+RN0017,Staff Nurse,Ortho,1.6,3127,Long Day (07:00-19:00),True,6
+RN0018,Staff Nurse,Paediatric,2.1,3354,Long Day (07:00-19:00),False,5
+RN0019,Senior Staff Nurse,Oncology,6.0,3939,Morning (07:00-15:00),False,18
+RN0020,Senior Staff Nurse,Surgical,10.0,4107,Morning (07:00-15:00),False,16
+RN0021,Senior Staff Nurse,Surgical,4.2,4148,Night (23:00-07:00),False,10
+RN0022,Staff Nurse,Oncology,2.0,3304,Long Day (07:00-19:00),False,7
+RN0023,Senior Staff Nurse,ED,4.9,4308,Night (23:00-07:00),False,9
+RN0024,Staff Nurse,Paediatric,1.6,3095,Long Day (07:00-19:00),False,2
+RN0025,Staff Nurse,ED,0.8,3290,Night (23:00-07:00),True,14
+RN0026,Staff Nurse,Ortho,0.4,3250,Afternoon (15:00-23:00),False,10
+RN0027,Nurse Clinician,Paediatric,17.2,5238,Morning (07:00-15:00),False,13
+RN0028,Senior Staff Nurse,General Ward,10.8,4247,Afternoon (15:00-23:00),True,4
+RN0029,Nurse Manager,Ortho,16.4,7054,Morning (07:00-15:00),False,12
+RN0030,Senior Staff Nurse,Oncology,5.2,3997,Night (23:00-07:00),False,17
+RN0031,Staff Nurse,ED,2.5,3492,Afternoon (15:00-23:00),True,6
+RN0032,Staff Nurse,Ortho,2.5,3145,Night (23:00-07:00),True,16
+RN0033,Staff Nurse,General Ward,0.0,3388,Morning (07:00-15:00),False,9
+RN0034,Senior Staff Nurse,Oncology,7.6,3982,Long Day (07:00-19:00),False,11
+RN0035,Staff Nurse,Oncology,3.7,3106,Night (23:00-07:00),False,0
+RN0036,Staff Nurse,Surgical,4.6,3054,Afternoon (15:00-23:00),False,2
+RN0037,Staff Nurse,Oncology,3.4,3395,Long Day (07:00-19:00),True,12
+RN0038,Staff Nurse,ED,5.0,3260,Long Day (07:00-19:00),False,16
+RN0039,Staff Nurse,Paediatric,4.9,3212,Long Day (07:00-19:00),False,19
+RN0040,Staff Nurse,Paediatric,2.1,3095,Afternoon (15:00-23:00),False,11
+RN0041,Staff Nurse,Surgical,3.1,3159,Long Day (07:00-19:00),True,15
+RN0042,Nurse Manager,ICU,22.3,7110,Night (23:00-07:00),False,9
+RN0043,Staff Nurse,Paediatric,4.9,3414,Morning (07:00-15:00),False,13
+RN0044,Senior Staff Nurse,ED,6.8,4056,Afternoon (15:00-23:00),False,4
+RN0045,Staff Nurse,General Ward,4.5,3227,Afternoon (15:00-23:00),False,14
+RN0046,Nurse Manager,Ortho,12.5,7175,Afternoon (15:00-23:00),True,10
+RN0047,Nurse Manager,ED,13.5,6733,Night (23:00-07:00),False,14
+RN0048,Staff Nurse,General Ward,0.9,3490,Night (23:00-07:00),True,8
+RN0049,Nurse Manager,Ortho,21.7,6647,Afternoon (15:00-23:00),False,19
+RN0050,Nurse Clinician,Surgical,12.2,5159,Morning (07:00-15:00),False,2
+RN0051,Nurse Clinician,Surgical,18.3,5093,Long Day (07:00-19:00),False,6
+RN0052,Senior Staff Nurse,Paediatric,9.7,4319,Afternoon (15:00-23:00),False,5
+RN0053,Advanced Practice Nurse,Ortho,15.9,7612,Night (23:00-07:00),False,9
+RN0054,Nurse Clinician,Paediatric,9.7,5228,Long Day (07:00-19:00),False,5
+RN0055,Senior Staff Nurse,Paediatric,6.9,3935,Night (23:00-07:00),False,9
+RN0056,Nurse Clinician,ICU,9.9,5055,Long Day (07:00-19:00),False,12
+RN0057,Senior Staff Nurse,General Ward,6.1,4370,Afternoon (15:00-23:00),False,1
+RN0058,Staff Nurse,General Ward,3.9,3209,Night (23:00-07:00),False,6
+RN0059,Staff Nurse,Oncology,3.6,3273,Long Day (07:00-19:00),False,7
+RN0060,Nurse Manager,Surgical,18.8,6790,Long Day (07:00-19:00),False,14
+RN0061,Nurse Manager,ICU,15.6,6604,Night (23:00-07:00),False,18
+RN0062,Senior Staff Nurse,General Ward,8.3,4227,Morning (07:00-15:00),False,17
+RN0063,Staff Nurse,Ortho,0.0,3194,Afternoon (15:00-23:00),False,14
+RN0064,Staff Nurse,Paediatric,1.1,3409,Morning (07:00-15:00),False,9
+RN0065,Staff Nurse,Oncology,4.9,3137,Long Day (07:00-19:00),False,13
+RN0066,Nurse Clinician,Paediatric,14.9,5498,Afternoon (15:00-23:00),False,4
+RN0067,Nurse Clinician,Ortho,9.0,5584,Long Day (07:00-19:00),False,17
+RN0068,Staff Nurse,ICU,1.1,3169,Long Day (07:00-19:00),False,1
+RN0069,Nurse Clinician,ICU,14.3,5071,Night (23:00-07:00),False,15
+RN0070,Nurse Clinician,Surgical,8.9,5263,Long Day (07:00-19:00),False,1
+RN0071,Nurse Clinician,General Ward,12.3,5291,Long Day (07:00-19:00),False,14
+RN0072,Staff Nurse,Paediatric,0.3,3313,Afternoon (15:00-23:00),False,18
+RN0073,Staff Nurse,Ortho,1.2,3183,Night (23:00-07:00),False,19
+RN0074,Staff Nurse,General Ward,3.8,3071,Afternoon (15:00-23:00),False,13
+RN0075,Staff Nurse,ED,3.8,3461,Night (23:00-07:00),True,18
+RN0076,Senior Staff Nurse,Surgical,8.0,4051,Long Day (07:00-19:00),False,10
+RN0077,Staff Nurse,ICU,4.4,3289,Long Day (07:00-19:00),False,10
+RN0078,Staff Nurse,ICU,1.3,3010,Afternoon (15:00-23:00),False,9
+RN0079,Staff Nurse,Oncology,0.4,3545,Morning (07:00-15:00),False,15
+RN0080,Nurse Clinician,Ortho,14.8,5348,Night (23:00-07:00),False,14
+RN0081,Senior Staff Nurse,General Ward,7.8,4295,Morning (07:00-15:00),False,4
+RN0082,Staff Nurse,Paediatric,2.1,3061,Afternoon (15:00-23:00),False,2
+RN0083,Staff Nurse,Paediatric,2.8,3582,Long Day (07:00-19:00),True,18
+RN0084,Staff Nurse,Paediatric,4.7,3543,Morning (07:00-15:00),False,1
+RN0085,Nurse Clinician,Surgical,14.2,5155,Night (23:00-07:00),True,9
+RN0086,Staff Nurse,Paediatric,5.0,3468,Long Day (07:00-19:00),False,12
+RN0087,Advanced Practice Nurse,General Ward,12.8,7494,Afternoon (15:00-23:00),False,11
+RN0088,Staff Nurse,Ortho,4.7,3326,Night (23:00-07:00),True,3
+RN0089,Staff Nurse,ED,0.2,3117,Afternoon (15:00-23:00),False,8
+RN0090,Senior Staff Nurse,Paediatric,5.6,4488,Afternoon (15:00-23:00),False,2
+RN0091,Senior Staff Nurse,Oncology,5.9,4129,Morning (07:00-15:00),False,0
+RN0092,Staff Nurse,Paediatric,4.7,3399,Night (23:00-07:00),False,8
+RN0093,Senior Staff Nurse,Oncology,8.6,4151,Afternoon (15:00-23:00),False,15
+RN0094,Staff Nurse,Surgical,1.5,3204,Afternoon (15:00-23:00),False,9
+RN0095,Senior Staff Nurse,Surgical,11.7,4396,Long Day (07:00-19:00),False,9
+RN0096,Staff Nurse,Oncology,4.4,3477,Long Day (07:00-19:00),False,13
+RN0097,Staff Nurse,ED,4.9,3060,Long Day (07:00-19:00),False,6
+RN0098,Staff Nurse,ICU,0.0,3179,Morning (07:00-15:00),False,2
+RN0099,Staff Nurse,Oncology,4.8,3281,Morning (07:00-15:00),False,12
+RN0100,Staff Nurse,Oncology,1.3,3298,Long Day (07:00-19:00),False,14
+RN0101,Senior Staff Nurse,Oncology,7.1,4264,Afternoon (15:00-23:00),False,0
+RN0102,Staff Nurse,ICU,1.4,3540,Night (23:00-07:00),False,8
+RN0103,Staff Nurse,ED,0.9,3029,Night (23:00-07:00),False,6
+RN0104,Nurse Clinician,Ortho,11.1,5296,Morning (07:00-15:00),False,6
+RN0105,Nurse Clinician,Surgical,16.0,5321,Morning (07:00-15:00),False,7
+RN0106,Staff Nurse,Paediatric,3.0,3526,Night (23:00-07:00),True,16
+RN0107,Staff Nurse,Paediatric,2.2,3593,Long Day (07:00-19:00),False,4
+RN0108,Senior Staff Nurse,ED,10.1,4035,Morning (07:00-15:00),True,6
+RN0109,Senior Staff Nurse,General Ward,3.6,4268,Morning (07:00-15:00),False,15
+RN0110,Nurse Clinician,Surgical,9.7,5544,Morning (07:00-15:00),False,8
+RN0111,Senior Staff Nurse,ED,6.6,4089,Night (23:00-07:00),False,4
+RN0112,Staff Nurse,General Ward,2.8,3435,Morning (07:00-15:00),False,15
+RN0113,Advanced Practice Nurse,Ortho,8.7,7684,Afternoon (15:00-23:00),False,3
+RN0114,Nurse Clinician,Paediatric,11.6,5380,Afternoon (15:00-23:00),False,13
+RN0115,Senior Staff Nurse,Surgical,5.4,4257,Afternoon (15:00-23:00),False,10
+RN0116,Staff Nurse,Ortho,2.6,3267,Long Day (07:00-19:00),False,5
+RN0117,Staff Nurse,ICU,1.0,3312,Long Day (07:00-19:00),True,14
+RN0118,Staff Nurse,ED,4.4,3586,Long Day (07:00-19:00),False,8
+RN0119,Staff Nurse,Paediatric,0.8,3230,Long Day (07:00-19:00),False,15
+RN0120,Nurse Manager,Oncology,15.0,6672,Morning (07:00-15:00),False,14
+RN0121,Staff Nurse,Oncology,0.8,3284,Night (23:00-07:00),False,6
+RN0122,Staff Nurse,ICU,0.9,3268,Afternoon (15:00-23:00),False,17
+RN0123,Staff Nurse,General Ward,3.4,3434,Long Day (07:00-19:00),False,11
+RN0124,Advanced Practice Nurse,ED,7.7,7359,Afternoon (15:00-23:00),True,0
+RN0125,Nurse Manager,Ortho,21.9,6751,Night (23:00-07:00),False,4
+RN0126,Senior Staff Nurse,Surgical,11.3,4308,Night (23:00-07:00),False,11
+RN0127,Staff Nurse,General Ward,0.8,3496,Afternoon (15:00-23:00),False,0
+RN0128,Staff Nurse,Ortho,3.5,3369,Long Day (07:00-19:00),False,19
+RN0129,Staff Nurse,Oncology,4.3,3343,Afternoon (15:00-23:00),True,5
+RN0130,Staff Nurse,Surgical,1.7,3324,Night (23:00-07:00),True,17
+RN0131,Staff Nurse,ED,0.5,3162,Morning (07:00-15:00),False,17
+RN0132,Advanced Practice Nurse,Paediatric,17.1,7828,Afternoon (15:00-23:00),False,19
+RN0133,Nurse Manager,Oncology,16.0,6903,Long Day (07:00-19:00),False,1
+RN0134,Advanced Practice Nurse,Ortho,16.7,7815,Night (23:00-07:00),False,1
+RN0135,Senior Staff Nurse,General Ward,8.6,4370,Night (23:00-07:00),True,19
+RN0136,Senior Staff Nurse,ED,11.3,4156,Long Day (07:00-19:00),False,18
+RN0137,Staff Nurse,General Ward,2.6,3406,Afternoon (15:00-23:00),False,18
+RN0138,Staff Nurse,Paediatric,2.4,3422,Night (23:00-07:00),False,13
+RN0139,Staff Nurse,Paediatric,4.8,3007,Afternoon (15:00-23:00),False,17
+RN0140,Staff Nurse,Oncology,3.7,3388,Afternoon (15:00-23:00),False,18
+RN0141,Staff Nurse,Oncology,1.0,3534,Morning (07:00-15:00),True,19
+RN0142,Senior Staff Nurse,Surgical,3.3,4277,Night (23:00-07:00),False,15
+RN0143,Staff Nurse,Paediatric,2.2,3305,Long Day (07:00-19:00),True,13
+RN0144,Nurse Clinician,ICU,19.9,5512,Long Day (07:00-19:00),False,1
+RN0145,Staff Nurse,ICU,3.8,3223,Morning (07:00-15:00),False,6
+RN0146,Senior Staff Nurse,General Ward,5.6,4274,Afternoon (15:00-23:00),False,11
+RN0147,Senior Staff Nurse,Oncology,11.9,4300,Afternoon (15:00-23:00),False,4
+RN0148,Senior Staff Nurse,Surgical,10.3,4030,Night (23:00-07:00),False,4
+RN0149,Senior Staff Nurse,ICU,8.1,3973,Night (23:00-07:00),False,4
+RN0150,Staff Nurse,ED,4.7,3205,Night (23:00-07:00),False,2
+RN0151,Staff Nurse,Ortho,4.5,3402,Afternoon (15:00-23:00),False,10
+RN0152,Staff Nurse,ICU,1.1,3033,Morning (07:00-15:00),False,16
+RN0153,Staff Nurse,Surgical,2.6,3303,Long Day (07:00-19:00),False,10
+RN0154,Staff Nurse,ICU,5.0,3480,Afternoon (15:00-23:00),False,11
+RN0155,Senior Staff Nurse,Oncology,8.3,4385,Afternoon (15:00-23:00),False,13
+RN0156,Staff Nurse,Paediatric,3.2,3594,Afternoon (15:00-23:00),False,6
+RN0157,Staff Nurse,Ortho,4.9,3529,Night (23:00-07:00),False,1
+RN0158,Staff Nurse,Surgical,3.8,3447,Afternoon (15:00-23:00),False,3
+RN0159,Senior Staff Nurse,ICU,3.3,4407,Morning (07:00-15:00),False,0
+RN0160,Nurse Clinician,ICU,19.1,5591,Afternoon (15:00-23:00),False,8
+RN0161,Staff Nurse,Ortho,4.3,3075,Night (23:00-07:00),False,3
+RN0162,Nurse Clinician,Paediatric,16.0,5423,Morning (07:00-15:00),False,4
+RN0163,Senior Staff Nurse,General Ward,8.2,4451,Night (23:00-07:00),False,0
+RN0164,Staff Nurse,Oncology,5.0,3076,Morning (07:00-15:00),False,6
+RN0165,Staff Nurse,Surgical,2.7,3597,Morning (07:00-15:00),False,16
+RN0166,Staff Nurse,Paediatric,2.3,3509,Night (23:00-07:00),True,1
+RN0167,Nurse Clinician,ICU,17.4,5565,Morning (07:00-15:00),False,7
+RN0168,Senior Staff Nurse,Ortho,4.1,4311,Long Day (07:00-19:00),False,0
+RN0169,Staff Nurse,Surgical,4.6,3479,Morning (07:00-15:00),False,0
+RN0170,Staff Nurse,Paediatric,2.0,3484,Long Day (07:00-19:00),False,15
+RN0171,Advanced Practice Nurse,ED,9.8,7431,Long Day (07:00-19:00),False,18
+RN0172,Nurse Clinician,ED,18.1,5234,Morning (07:00-15:00),False,2
+RN0173,Staff Nurse,General Ward,4.6,3371,Night (23:00-07:00),False,10
+RN0174,Staff Nurse,Surgical,3.2,3275,Long Day (07:00-19:00),True,2
+RN0175,Staff Nurse,ED,3.8,3159,Afternoon (15:00-23:00),False,14
+RN0176,Staff Nurse,Paediatric,2.8,3315,Night (23:00-07:00),False,10
+RN0177,Staff Nurse,Surgical,2.6,3213,Morning (07:00-15:00),True,8
+RN0178,Senior Staff Nurse,ED,9.0,4393,Night (23:00-07:00),False,7
+RN0179,Senior Staff Nurse,Surgical,7.9,4210,Night (23:00-07:00),False,12
+RN0180,Nurse Clinician,Oncology,8.5,5456,Afternoon (15:00-23:00),False,3
+RN0181,Senior Staff Nurse,Ortho,4.0,4006,Morning (07:00-15:00),False,17
+RN0182,Staff Nurse,Oncology,3.7,3125,Morning (07:00-15:00),False,9
+RN0183,Nurse Clinician,Paediatric,15.5,5159,Long Day (07:00-19:00),False,5
+RN0184,Staff Nurse,ED,1.1,3183,Morning (07:00-15:00),False,13
+RN0185,Staff Nurse,ED,4.3,3249,Long Day (07:00-19:00),False,9
+RN0186,Staff Nurse,Ortho,4.9,3222,Long Day (07:00-19:00),False,1
+RN0187,Staff Nurse,ED,0.8,3369,Morning (07:00-15:00),False,15
+RN0188,Senior Staff Nurse,Oncology,8.4,4021,Long Day (07:00-19:00),False,11
+RN0189,Nurse Clinician,ED,12.7,5300,Night (23:00-07:00),True,9
+RN0190,Staff Nurse,ED,2.0,3471,Afternoon (15:00-23:00),True,13
+RN0191,Nurse Clinician,Paediatric,9.2,5516,Morning (07:00-15:00),False,1
+RN0192,Nurse Clinician,General Ward,10.8,5285,Morning (07:00-15:00),True,12
+RN0193,Senior Staff Nurse,ICU,5.7,4467,Afternoon (15:00-23:00),False,14
+RN0194,Nurse Manager,ED,16.2,6855,Long Day (07:00-19:00),False,18
+RN0195,Senior Staff Nurse,Paediatric,9.8,4277,Long Day (07:00-19:00),False,19
+RN0196,Staff Nurse,Paediatric,2.4,3275,Night (23:00-07:00),False,6
+RN0197,Senior Staff Nurse,General Ward,7.4,4283,Night (23:00-07:00),False,10
+RN0198,Senior Staff Nurse,ICU,3.5,3962,Night (23:00-07:00),False,9
+RN0199,Senior Staff Nurse,Surgical,10.2,4239,Night (23:00-07:00),False,11
+RN0200,Nurse Manager,Paediatric,10.2,6631,Morning (07:00-15:00),False,5

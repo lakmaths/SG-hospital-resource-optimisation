@@ -1,0 +1,6 @@
+department,current_beds,min_beds_required,max_beds_capacity,avg_monthly_demand,nurses_per_bed,monthly_cost_per_bed_sgd,monthly_revenue_per_bed_sgd,avg_length_of_stay_days,bed_occupancy_rate_pct,mortality_rate_pct
+Cardiac ICU,8,5,25,18,2.5,8000,12000,5.2,88,4.2
+Neuro ICU,16,4,22,14,2.0,7500,11000,4.8,82,3.8
+General ICU,20,8,30,22,1.5,5000,7000,3.5,75,2.1
+Trauma ICU,14,4,20,12,2.0,7000,10500,6.1,90,5.5
+Paediatric ICU,8,3,18,10,1.8,6500,9000,4.2,71,1.8

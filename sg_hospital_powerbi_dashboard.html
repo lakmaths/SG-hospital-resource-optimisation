@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Singapore Hospital Resource Optimisation — Power BI Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+  :root {
+    --blue:   #185FA5;
+    --blue2:  #2E75B6;
+    --lblue:  #E6F1FB;
+    --amber:  #EF9F27;
+    --green:  #639922;
+    --red:    #E24B4A;
+    --teal:   #1D9E75;
+    --purple: #7F77DD;
+    --dark:   #1a1a2e;
+    --mid:    #444441;
+    --light:  #888780;
+    --bg:     #F0EEE8;
+    --white:  #FFFFFF;
+    --card:   #FFFFFF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--dark);
+    padding: 0 28px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--blue);
+  }
+  .header-left { display: flex; align-items: center; gap: 16px; }
+  .header-logo {
+    width: 32px; height: 32px;
+    background: var(--blue);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .header-title { font-size: 15px; font-weight: 600; color: var(--white); }
+  .header-sub   { font-size: 11px; color: var(--light); margin-top: 1px; }
+  .header-right { display: flex; align-items: center; gap: 10px; }
+  .header-tag {
+    font-size: 10px; font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.08);
+    color: var(--light);
+    letter-spacing: .04em;
+  }
+  .live-dot {
+    width: 7px; height: 7px;
+    background: var(--teal);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.4;} }
+
+  /* ── SLICER BAR ── */
+  .slicer-bar {
+    background: var(--white);
+    padding: 10px 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid #E0DED6;
+    flex-wrap: wrap;
+  }
+  .slicer-label { font-size: 11px; font-weight: 600; color: var(--light); text-transform: uppercase; letter-spacing: .06em; }
+  .slicer-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill {
+    font-size: 11px; font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1.5px solid #D3D1C7;
+    background: transparent;
+    color: var(--mid);
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .pill.active, .pill:hover {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: var(--white);
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .main { padding: 20px 24px; }
+
+  /* ── KPI STRIP ── */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .kpi {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 14px 12px 10px;
+    border-top: 3px solid var(--blue);
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .kpi:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.1); }
+  .kpi-label { font-size: 9.5px; font-weight: 500; color: var(--light); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; line-height: 1.3; }
+  .kpi-value { font-size: 18px; font-weight: 700; color: var(--dark); line-height: 1; font-family: 'DM Mono', monospace; }
+  .kpi-sub   { font-size: 9px; color: var(--light); margin-top: 4px; }
+  .kpi-up    { color: var(--green); }
+  .kpi-dn    { color: var(--red); }
+
+  /* ── CHART GRID ── */
+  .chart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .chart-grid-2 {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .chart-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 18px 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  }
+  .card-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--light);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .chart-wrap { position: relative; height: 200px; }
+  .chart-wrap-sm { position: relative; height: 160px; }
+  .chart-wrap-lg { position: relative; height: 240px; }
+
+  /* ── TABLE ── */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .data-table th {
+    background: var(--blue);
+    color: var(--white);
+    padding: 8px 10px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: .04em;
+  }
+  .data-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #F0EEE8;
+    color: var(--mid);
+  }
+  .data-table tr:nth-child(even) td { background: #FAFAF8; }
+  .data-table tr:hover td { background: var(--lblue); }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 600;
+  }
+  .badge-green  { background: #EAF3DE; color: #27500A; }
+  .badge-blue   { background: var(--lblue); color: var(--blue); }
+  .badge-amber  { background: #FDF0DB; color: #7A4F00; }
+  .badge-red    { background: #FCEBEB; color: #791F1F; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--dark);
+    color: var(--light);
+    font-size: 10px;
+    text-align: center;
+    padding: 12px 24px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer a { color: var(--blue); text-decoration: none; }
+
+  /* ── PROGRESS BARS ── */
+  .progress-row { margin-bottom: 10px; }
+  .progress-label { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 10px; color: var(--mid); }
+  .progress-bar-bg { background: #F0EEE8; border-radius: 4px; height: 8px; overflow: hidden; }
+  .progress-bar    { height: 100%; border-radius: 4px; transition: width 1s ease; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="header-logo">🏥</div>
+    <div>
+      <div class="header-title">Singapore Hospital Resource Optimisation</div>
+      <div class="header-sub">Linear Programming · PuLP · Lakshmi C · lakrohid@gmail.com</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="live-dot"></div>
+    <span class="header-tag">POWER BI STYLE</span>
+    <span class="header-tag">MOH DATA</span>
+    <span class="header-tag">3 PROBLEMS SOLVED</span>
+  </div>
+</div>
+
+<!-- SLICER BAR -->
+<div class="slicer-bar">
+  <span class="slicer-label">Problem</span>
+  <div class="slicer-pills">
+    <button class="pill active" onclick="filterView('all')">All Problems</button>
+    <button class="pill" onclick="filterView('nurse')">Nurse Scheduling</button>
+    <button class="pill" onclick="filterView('icu')">ICU Allocation</button>
+    <button class="pill" onclick="filterView('theatre')">Theatre Scheduling</button>
+  </div>
+  <span class="slicer-label" style="margin-left:16px">Department</span>
+  <div class="slicer-pills">
+    <button class="pill active">All</button>
+    <button class="pill">Cardiac</button>
+    <button class="pill">Neuro</button>
+    <button class="pill">Trauma</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- KPI STRIP -->
+  <div class="kpi-strip">
+    <div class="kpi" style="border-color:var(--blue)">
+      <div class="kpi-label">Total Nurses</div>
+      <div class="kpi-value">18</div>
+      <div class="kpi-sub kpi-up">↓ 18% vs manual</div>
+    </div>
+    <div class="kpi" style="border-color:var(--blue2)">
+      <div class="kpi-label">Daily Nurse Cost</div>
+      <div class="kpi-value" style="font-size:15px">$5,864</div>
+      <div class="kpi-sub">SGD / day</div>
+    </div>
+    <div class="kpi" style="border-color:var(--teal)">
+      <div class="kpi-label">ICU Revenue</div>
+      <div class="kpi-value" style="font-size:14px">$625k</div>
+      <div class="kpi-sub">SGD / month</div>
+    </div>
+    <div class="kpi" style="border-color:var(--green)">
+      <div class="kpi-label">ICU Net Profit</div>
+      <div class="kpi-value" style="font-size:14px">$200k</div>
+      <div class="kpi-sub kpi-up">↑ 31.9% margin</div>
+    </div>
+    <div class="kpi" style="border-color:var(--amber)">
+      <div class="kpi-label">Beds Utilised</div>
+      <div class="kpi-value">61<span style="font-size:12px;font-weight:400;color:var(--light)">/80</span></div>
+      <div class="kpi-sub">76.2% utilisation</div>
+    </div>
+    <div class="kpi" style="border-color:var(--red)">
+      <div class="kpi-label">Theatre Util.</div>
+      <div class="kpi-value">100%</div>
+      <div class="kpi-sub kpi-up">↑ Fully optimised</div>
+    </div>
+    <div class="kpi" style="border-color:var(--purple)">
+      <div class="kpi-label">Surgeries Today</div>
+      <div class="kpi-value">15<span style="font-size:12px;font-weight:400;color:var(--light)">/58</span></div>
+      <div class="kpi-sub">on waitlist</div>
+    </div>
+    <div class="kpi" style="border-color:var(--teal)">
+      <div class="kpi-label">MOH Coverage</div>
+      <div class="kpi-value" style="font-size:16px;color:var(--green)">✅ 6/6</div>
+      <div class="kpi-sub kpi-up">All blocks met</div>
+    </div>
+  </div>
+
+  <!-- ROW 1 -->
+  <div class="chart-grid">
+
+    <!-- Nurse allocation -->
+    <div class="card">
+      <div class="card-title"><span class="card-title-dot" style="background:var(--blue)"></span>Problem 1 — Nurse Allocation by Shift</div>
+      <div class="chart-wrap">
+        <canvas id="nurseChart"></canvas>
+      </div>
+    </div>
+
+    <!-- ICU beds -->
+    <div class="card">
+      <div class="card-title"><span class="card-title-dot" style="background:var(--teal)"></span>Problem 2 — ICU Beds by Department</div>
+      <div class="chart-wrap">
+        <canvas id="icuChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Theatre -->
+    <div class="card">
+      <div class="card-title"><span class="card-title-dot" style="background:var(--purple)"></span>Problem 3 — Theatre Schedule</div>
+      <div class="chart-wrap">
+        <canvas id="theatreChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 2 -->
+  <div class="chart-grid-2">
+
+    <!-- ICU Revenue vs Cost -->
+    <div class="card">
+      <div class="card-title"><span class="card-title-dot" style="background:var(--green)"></span>ICU Revenue vs Cost vs Profit by Department (SGD/month)</div>
+      <div class="chart-wrap-lg">
+        <canvas id="icuFinChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Coverage verification -->
+    <div class="card">
+      <div class="card-title"><span class="card-title-dot" style="background:var(--amber)"></span>MOH Coverage Verification</div>
+      <div style="margin-top:8px">
+        <div class="progress-row">
+          <div class="progress-label"><span>07:00–11:00</span><span>12 / 12 required</span></div>
+          <div class="progress-bar-bg"><div class="progress-bar" style="width:100%;background:var(--green)"></div></div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label"><span>11:00–15:00</span><span>12 / 10 required</span></div>
+          <div class="progress-bar-bg"><div class="progress-bar" style="width:100%;background:var(--green)"></div></div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label"><span>15:00–19:00</span><span>11 / 11 required</span></div>
+          <div class="progress-bar-bg"><div class="progress-bar" style="width:100%;background:var(--green)"></div></div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label"><span>19:00–23:00</span><span>11 / 9 required</span></div>
+          <div class="progress-bar-bg"><div class="progress-bar" style="width:100%;background:var(--green)"></div></div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label"><span>23:00–03:00</span><span>6 / 6 required</span></div>
+          <div class="progress-bar-bg"><div class="progress-bar" style="width:100%;background:var(--green)"></div></div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label"><span>03:00–07:00</span><span>6 / 5 required</span></div>
+          <div class="progress-bar-bg"><div class="progress-bar" style="width:100%;background:var(--teal)"></div></div>
+        </div>
+        <div style="margin-top:16px;padding:10px 12px;background:var(--lblue);border-radius:6px;font-size:11px;color:var(--blue);font-weight:600">
+          ✅ All 6 MOH time-block requirements met. Total nurses: 18.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 3 -->
+  <div class="chart-grid-3">
+
+    <!-- Results table -->
+    <div class="card">
+      <div class="card-title"><span class="card-title-dot" style="background:var(--blue)"></span>Optimisation Results Summary</div>
+      <table class="data-table">
+        <thead>
+          <tr><th>Problem</th><th>Objective</th><th>Result</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Nurse Scheduling</strong></td>
+            <td>Min daily cost</td>
+            <td><span style="font-family:'DM Mono',monospace;font-size:11px">SGD 5,864/day</span></td>
+            <td><span class="badge badge-green">✅ Optimal</span></td>
+          </tr>
+          <tr>
+            <td><strong>2. ICU Beds</strong></td>
+            <td>Max revenue</td>
+            <td><span style="font-family:'DM Mono',monospace;font-size:11px">SGD 200k/month</span></td>
+            <td><span class="badge badge-green">✅ Optimal</span></td>
+          </tr>
+          <tr>
+            <td><strong>3. Theatre</strong></td>
+            <td>Max throughput</td>
+            <td><span style="font-family:'DM Mono',monospace;font-size:11px">100% util.</span></td>
+            <td><span class="badge badge-green">✅ Optimal</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top:16px">
+        <div class="card-title" style="margin-bottom:10px"><span class="card-title-dot" style="background:var(--teal)"></span>ICU Department Details</div>
+        <table class="data-table">
+          <thead>
+            <tr><th>Department</th><th>Beds</th><th>Revenue/mo</th><th>Profit/mo</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Cardiac ICU</td><td>6</td><td>$72,000</td><td><span class="badge badge-green">$24k</span></td></tr>
+            <tr><td>Neuro ICU</td><td>22</td><td>$242,000</td><td><span class="badge badge-green">$77k</span></td></tr>
+            <tr><td>General ICU</td><td>8</td><td>$56,000</td><td><span class="badge badge-blue">$16k</span></td></tr>
+            <tr><td>Trauma ICU</td><td>20</td><td>$210,000</td><td><span class="badge badge-green">$70k</span></td></tr>
+            <tr><td>Paediatric ICU</td><td>5</td><td>$45,000</td><td><span class="badge badge-blue">$12k</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Surgery table -->
+    <div class="card">
+      <div class="card-title"><span class="card-title-dot" style="background:var(--purple)"></span>Operating Theatre Schedule</div>
+      <table class="data-table">
+        <thead>
+          <tr><th>Surgery</th><th>Priority</th><th>Waitlist</th><th>Scheduled</th><th>Revenue</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Cardiac</td><td><span class="badge badge-red">P5</span></td><td>12</td><td><strong>3</strong></td><td>$120k</td></tr>
+          <tr><td>Orthopaedic</td><td><span class="badge badge-amber">P3</span></td><td>24</td><td><strong>1</strong></td><td>$20k</td></tr>
+          <tr><td>Neurosurgery</td><td><span class="badge badge-red">P5</span></td><td>9</td><td><strong>1</strong></td><td>$55k</td></tr>
+          <tr><td>General</td><td><span class="badge badge-blue">P2</span></td><td>36</td><td><strong>1</strong></td><td>$10k</td></tr>
+          <tr><td>Eye</td><td><span class="badge badge-blue">P1</span></td><td>30</td><td><strong>1</strong></td><td>$7k</td></tr>
+          <tr><td>ENT</td><td><span class="badge badge-blue">P2</span></td><td>21</td><td><strong>1</strong></td><td>$9k</td></tr>
+          <tr><td>Urology</td><td><span class="badge badge-amber">P3</span></td><td>15</td><td><strong>1</strong></td><td>$15k</td></tr>
+          <tr><td>Paediatric</td><td><span class="badge badge-amber">P4</span></td><td>18</td><td><strong>6</strong></td><td>$78k</td></tr>
+          <tr style="font-weight:700;background:#F7F7F5">
+            <td><strong>TOTAL</strong></td><td></td><td><strong>165</strong></td><td><strong>15</strong></td><td><strong>$314k</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <div style="padding:8px 14px;background:var(--lblue);border-radius:6px;font-size:10px;font-weight:600;color:var(--blue)">🏆 100% Theatre Utilisation</div>
+        <div style="padding:8px 14px;background:#EAF3DE;border-radius:6px;font-size:10px;font-weight:600;color:#27500A">💰 SGD 314k/day revenue</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end main -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <span>© Lakshmi C · <a href="mailto:lakrohid@gmail.com">lakrohid@gmail.com</a> · <a href="https://github.com/lakrohid">github.com/lakrohid</a></span>
+  <span>Data: MOH Singapore · SingHealth · NHG · Power BI Data Model · Linear Programming (PuLP)</span>
+  <span>🏥 Singapore Hospital Resource Optimisation — Project 3</span>
+</div>
+
+<script>
+const C = Chart;
+const defaults = {
+  plugins: { legend: { display: false } },
+  scales: {
+    x: { grid: { display: false }, ticks: { font: { size: 10, family: 'DM Sans' }, color: '#888780' } },
+    y: { grid: { color: '#F0EEE8' }, ticks: { font: { size: 9, family: 'DM Sans' }, color: '#888780' } }
+  },
+  animation: { duration: 1000, easing: 'easeOutQuart' }
+};
+
+// 1. Nurse Chart
+new C(document.getElementById('nurseChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Morning', 'Afternoon', 'Night', 'Long Day'],
+    datasets: [{
+      data: [1, 0, 6, 11],
+      backgroundColor: ['#185FA5','#2E75B6','#7F77DD','#EF9F27'],
+      borderRadius: 5,
+      borderSkipped: false,
+    }]
+  },
+  options: {
+    ...defaults,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: c => ` ${c.raw} nurses` } }
+    },
+    scales: {
+      ...defaults.scales,
+      y: { ...defaults.scales.y, title: { display: true, text: 'Nurses', font: { size: 10 }, color: '#888780' } }
+    }
+  }
+});
+
+// 2. ICU Chart
+new C(document.getElementById('icuChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Cardiac', 'Neuro', 'General', 'Trauma', 'Paeds'],
+    datasets: [{
+      data: [6, 22, 8, 20, 5],
+      backgroundColor: ['#E24B4A','#185FA5','#639922','#EF9F27','#7F77DD'],
+      borderRadius: 5,
+      borderSkipped: false,
+    }]
+  },
+  options: {
+    ...defaults,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: c => ` ${c.raw} beds` } }
+    },
+    scales: {
+      ...defaults.scales,
+      y: { ...defaults.scales.y, title: { display: true, text: 'Beds', font: { size: 10 }, color: '#888780' } }
+    }
+  }
+});
+
+// 3. Theatre chart (horizontal bar)
+new C(document.getElementById('theatreChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Cardiac','Ortho','Neuro','General','Eye','ENT','Urology','Paeds'],
+    datasets: [
+      { label: 'Waitlist', data: [12,24,9,36,30,21,15,18], backgroundColor: '#D3D1C7', borderRadius: 3 },
+      { label: 'Scheduled', data: [3,1,1,1,1,1,1,6], backgroundColor: '#7F77DD', borderRadius: 3 }
+    ]
+  },
+  options: {
+    indexAxis: 'y',
+    plugins: { legend: { display: true, position: 'top', labels: { font: { size: 9 }, boxWidth: 10 } } },
+    scales: {
+      x: { grid: { color: '#F0EEE8' }, ticks: { font: { size: 9 }, color: '#888780' } },
+      y: { grid: { display: false }, ticks: { font: { size: 9 }, color: '#888780' } }
+    },
+    animation: { duration: 1000 }
+  }
+});
+
+// 4. ICU Financial chart
+new C(document.getElementById('icuFinChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Cardiac ICU','Neuro ICU','General ICU','Trauma ICU','Paediatric ICU'],
+    datasets: [
+      { label: 'Revenue', data: [72,242,56,210,45], backgroundColor: '#1D9E75', borderRadius: 4 },
+      { label: 'Cost',    data: [48,165,40,140,33], backgroundColor: '#E24B4A', borderRadius: 4 },
+      { label: 'Profit',  data: [24,77, 16,70, 12], backgroundColor: '#185FA5', borderRadius: 4 },
+    ]
+  },
+  options: {
+    plugins: { legend: { display: true, position: 'top', labels: { font: { size: 10 }, boxWidth: 12 } } },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 9 }, color: '#888780' } },
+      y: { grid: { color: '#F0EEE8' }, ticks: { font: { size: 9 }, color: '#888780' }, title: { display: true, text: 'SGD (thousands)', font: { size: 9 }, color: '#888780' } }
+    },
+    animation: { duration: 1000 }
+  }
+});
+
+function filterView(type) {
+  document.querySelectorAll('.slicer-pills .pill').forEach(p => p.classList.remove('active'));
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>

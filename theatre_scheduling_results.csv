@@ -1,0 +1,9 @@
+surgery,scheduled,demand,slots,priority
+Cardiac,3,6,12,5
+Ortho,1,8,3,3
+Neuro,1,4,5,5
+General,1,12,2,2
+Eye,1,10,1,1
+ENT,1,7,2,2
+Urology,1,5,3,3
+Paeds,6,6,12,4

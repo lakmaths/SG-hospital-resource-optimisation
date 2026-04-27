@@ -1,0 +1,9 @@
+surgery_type,avg_duration_hours,monthly_waitlist,priority_score_1to5,num_theatres_available,avg_cost_per_surgery_sgd,avg_revenue_per_surgery_sgd,complication_rate_pct,readmission_rate_30day_pct
+Cardiac,4,48,5,2,25000,40000,8.2,12.1
+Orthopaedic,3,96,3,2,12000,20000,4.1,6.8
+Neurosurgery,5,36,5,1,35000,55000,10.5,8.3
+General Surgery,2,144,2,3,6000,10000,2.3,4.2
+Ophthalmology,1,120,1,2,4000,7000,0.8,1.2
+ENT,2,84,2,2,5500,9000,1.5,2.1
+Urology,3,60,3,2,9000,15000,3.2,4.8
+Paediatric Surgery,2,72,4,1,8000,13000,2.9,5.5
