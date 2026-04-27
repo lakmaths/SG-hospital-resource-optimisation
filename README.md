@@ -138,8 +138,8 @@ python sg_resource_optimisation.py
 
 ## 🔗 Related Projects
 
-- 🏥 [Singapore Hospital ED Simulation](https://github.com/lakrohid/sg-hospital-patient-flow-simulation) — Queueing theory simulation (Project 1)
-- 🦟 [Singapore Disease Surveillance Dashboard](https://github.com/lakrohid/SG-Disease-Surveillance-dashboard) — MOH disease analytics (Project 2)
+- 🏥 [Singapore Hospital ED Simulation](https://github.com/lakrohid/sg-hospital-patient-flow-simulation) — Queueing theory simulation 
+- 🦟 [Singapore Disease Surveillance Dashboard](https://github.com/lakrohid/SG-Disease-Surveillance-dashboard) — MOH disease analytics 
 
 ---
 
